@@ -405,55 +405,68 @@ abundant sequence in another sample. For a more conservative approach,
 we recommend using the default <code>dereplicate=TRUE</code> which will
 only remove sequences from the samples in which they are flagged as
 chimeric. Let’s use the de novo method to remove the chimeras.</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>strollur_results <span class="ot">&lt;-</span> <span class="fu">rchime</span>(strollur)</span>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">rchime</span>(strollur)</span>
 <span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="co">#&gt; ℹ The de novo method runs with a single processor.</span></span>
-<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="co">#&gt; Added a chimera_report report.</span></span>
-<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co">#&gt; → rchime removed `10453` chimeras from your dataset.</span></span>
-<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt; → It took `4.47755408287048` seconds to detect and remove the chimeras.</span></span>
-<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a></span>
-<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a>strollur</span>
-<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt; rchime de novo example:</span></span>
-<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a><span class="co">#&gt;             starts ends nbases ambigs polymers numns   numseqs</span></span>
-<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a><span class="co">#&gt; Minimum:         1  249    249      0        3     0      1.00</span></span>
-<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a><span class="co">#&gt; 2.5%-tile:       1  252    252      0        4     0   2955.05</span></span>
-<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a><span class="co">#&gt; 25%-tile:        1  252    252      0        4     0  29550.50</span></span>
-<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a><span class="co">#&gt; Median:          1  253    253      0        4     0  59101.00</span></span>
-<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a><span class="co">#&gt; 75%-tile:        1  253    253      0        5     0  88651.50</span></span>
-<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a><span class="co">#&gt; 97.5%-tile:      1  254    254      0        6     0 115246.95</span></span>
-<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a><span class="co">#&gt; Maximum:         1  256    256      0        8     0 118202.00</span></span>
-<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a><span class="co">#&gt; Mean:            1  252    252      0        4     0  59101.14</span></span>
-<span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a><span class="co">#&gt; scrap_summary:</span></span>
-<span id="cb3-21"><a href="#cb3-21" tabindex="-1"></a><span class="co">#&gt;       type      trash_code unique total</span></span>
-<span id="cb3-22"><a href="#cb3-22" tabindex="-1"></a><span class="co">#&gt; 1 sequence rchime-chimeras   3588 10453</span></span>
-<span id="cb3-23"><a href="#cb3-23" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb3-24"><a href="#cb3-24" tabindex="-1"></a><span class="co">#&gt; Number of unique seqs: 2496 </span></span>
-<span id="cb3-25"><a href="#cb3-25" tabindex="-1"></a><span class="co">#&gt; Total number of seqs: 118202 </span></span>
-<span id="cb3-26"><a href="#cb3-26" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb3-27"><a href="#cb3-27" tabindex="-1"></a><span class="co">#&gt; Total number of samples: 20 </span></span>
-<span id="cb3-28"><a href="#cb3-28" tabindex="-1"></a><span class="co">#&gt; Total number of custom reports: 1</span></span>
-<span id="cb3-29"><a href="#cb3-29" tabindex="-1"></a></span>
-<span id="cb3-30"><a href="#cb3-30" tabindex="-1"></a>data_frame_results <span class="ot">&lt;-</span> <span class="fu">rchime</span>(df)</span>
-<span id="cb3-31"><a href="#cb3-31" tabindex="-1"></a><span class="co">#&gt; ℹ The de novo method runs with a single processor.</span></span>
-<span id="cb3-32"><a href="#cb3-32" tabindex="-1"></a><span class="co">#&gt; → rchime detected `10453` chimeras in your dataset.</span></span>
-<span id="cb3-33"><a href="#cb3-33" tabindex="-1"></a><span class="co">#&gt; → It took `4.48363208770752` seconds to detect the chimeras.</span></span></code></pre></div>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="co">#&gt; → rchime removed `10453` chimeras from your dataset.</span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co">#&gt; → It took `4.40263795852661` seconds to detect and remove the chimeras.</span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>strollur</span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co">#&gt; rchime de novo example:</span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt;             starts ends nbases ambigs polymers numns   numseqs</span></span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="co">#&gt; Minimum:         1  249    249      0        3     0      1.00</span></span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a><span class="co">#&gt; 2.5%-tile:       1  252    252      0        4     0   2955.05</span></span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a><span class="co">#&gt; 25%-tile:        1  252    252      0        4     0  29550.50</span></span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a><span class="co">#&gt; Median:          1  253    253      0        4     0  59101.00</span></span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a><span class="co">#&gt; 75%-tile:        1  253    253      0        5     0  88651.50</span></span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a><span class="co">#&gt; 97.5%-tile:      1  254    254      0        6     0 115246.95</span></span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a><span class="co">#&gt; Maximum:         1  256    256      0        8     0 118202.00</span></span>
+<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a><span class="co">#&gt; Mean:            1  252    252      0        4     0  59101.14</span></span>
+<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a><span class="co">#&gt; scrap_summary:</span></span>
+<span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a><span class="co">#&gt;       type      trash_code unique total</span></span>
+<span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a><span class="co">#&gt; 1 sequence rchime_chimeras   3588 10453</span></span>
+<span id="cb3-21"><a href="#cb3-21" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-22"><a href="#cb3-22" tabindex="-1"></a><span class="co">#&gt; Number of unique seqs: 2496 </span></span>
+<span id="cb3-23"><a href="#cb3-23" tabindex="-1"></a><span class="co">#&gt; Total number of seqs: 118202 </span></span>
+<span id="cb3-24"><a href="#cb3-24" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-25"><a href="#cb3-25" tabindex="-1"></a><span class="co">#&gt; Total number of samples: 20 </span></span>
+<span id="cb3-26"><a href="#cb3-26" tabindex="-1"></a><span class="co">#&gt; Total number of custom reports: 1</span></span>
+<span id="cb3-27"><a href="#cb3-27" tabindex="-1"></a></span>
+<span id="cb3-28"><a href="#cb3-28" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">rchime</span>(df)</span>
+<span id="cb3-29"><a href="#cb3-29" tabindex="-1"></a><span class="co">#&gt; ℹ The de novo method runs with a single processor.</span></span>
+<span id="cb3-30"><a href="#cb3-30" tabindex="-1"></a><span class="co">#&gt; → rchime removed `10453` chimeras from your dataset.</span></span>
+<span id="cb3-31"><a href="#cb3-31" tabindex="-1"></a><span class="co">#&gt; → It took `4.41122698783875` seconds to detect and remove the chimeras.</span></span>
+<span id="cb3-32"><a href="#cb3-32" tabindex="-1"></a>data</span>
+<span id="cb3-33"><a href="#cb3-33" tabindex="-1"></a><span class="co">#&gt;             starts ends nbases ambigs polymers numns   numseqs</span></span>
+<span id="cb3-34"><a href="#cb3-34" tabindex="-1"></a><span class="co">#&gt; Minimum:         1  249    249      0        3     0      1.00</span></span>
+<span id="cb3-35"><a href="#cb3-35" tabindex="-1"></a><span class="co">#&gt; 2.5%-tile:       1  252    252      0        4     0   2955.05</span></span>
+<span id="cb3-36"><a href="#cb3-36" tabindex="-1"></a><span class="co">#&gt; 25%-tile:        1  252    252      0        4     0  29550.50</span></span>
+<span id="cb3-37"><a href="#cb3-37" tabindex="-1"></a><span class="co">#&gt; Median:          1  253    253      0        4     0  59101.00</span></span>
+<span id="cb3-38"><a href="#cb3-38" tabindex="-1"></a><span class="co">#&gt; 75%-tile:        1  253    253      0        5     0  88651.50</span></span>
+<span id="cb3-39"><a href="#cb3-39" tabindex="-1"></a><span class="co">#&gt; 97.5%-tile:      1  254    254      0        6     0 115246.95</span></span>
+<span id="cb3-40"><a href="#cb3-40" tabindex="-1"></a><span class="co">#&gt; Maximum:         1  256    256      0        8     0 118202.00</span></span>
+<span id="cb3-41"><a href="#cb3-41" tabindex="-1"></a><span class="co">#&gt; Mean:            1  252    252      0        4     0  59101.14</span></span>
+<span id="cb3-42"><a href="#cb3-42" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-43"><a href="#cb3-43" tabindex="-1"></a><span class="co">#&gt; scrap_summary:</span></span>
+<span id="cb3-44"><a href="#cb3-44" tabindex="-1"></a><span class="co">#&gt;       type      trash_code unique total</span></span>
+<span id="cb3-45"><a href="#cb3-45" tabindex="-1"></a><span class="co">#&gt; 1 sequence rchime_chimeras   3588 10453</span></span>
+<span id="cb3-46"><a href="#cb3-46" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-47"><a href="#cb3-47" tabindex="-1"></a><span class="co">#&gt; Number of unique seqs: 2496 </span></span>
+<span id="cb3-48"><a href="#cb3-48" tabindex="-1"></a><span class="co">#&gt; Total number of seqs: 118202 </span></span>
+<span id="cb3-49"><a href="#cb3-49" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-50"><a href="#cb3-50" tabindex="-1"></a><span class="co">#&gt; Total number of samples: 20 </span></span>
+<span id="cb3-51"><a href="#cb3-51" tabindex="-1"></a><span class="co">#&gt; Total number of custom reports: 1</span></span></code></pre></div>
 </div>
 <div id="results" class="section level2">
 <h2>Results</h2>
-<p>The <code>rchime()</code> function returns a list containing the
-results of the function. When you are running the command with a
-strollur object, the chimera_report is added, and chimeras are removed
-for you automatically. Let’s take a closer look at the results
-returned.</p>
-<div id="chimera-report" class="section level3">
-<h3>Chimera Report</h3>
-<p>The <a href="https://mothur.org/rchime/articles/chimera_report.html">chimera_report</a>
+<p>The <code>rchime()</code> function returns a <a href="https://mothur.org/strollur/reference/strollur.html">strollur
+object</a>. Let’s take a closer look at the <code>chimera_report</code>
+generated by <code>rchime()</code>. The <a href="https://mothur.org/rchime/articles/chimera_report.html">chimera_report</a>
 is a data.frame with a row for each sequence in your dataset. Let’s take
 a look at the first 5 chimeric sequences in the report:</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>strollur_results<span class="sc">$</span>chimera_report[</span>
-<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>  strollur_results<span class="sc">$</span>chimera_report<span class="sc">$</span>Chimeric_Status <span class="sc">==</span> <span class="st">&quot;Y&quot;</span>,</span>
-<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>] <span class="sc">|&gt;</span> <span class="fu">head</span>(<span class="at">n =</span> <span class="dv">5</span>)</span>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>chimera_report <span class="ot">&lt;-</span> strollur<span class="sc">::</span><span class="fu">report</span>(data, <span class="at">type =</span> <span class="st">&quot;chimera_report&quot;</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>chimera_report[chimera_report<span class="sc">$</span>Chimeric_Status <span class="sc">==</span> <span class="st">&quot;Y&quot;</span>, ] <span class="sc">|&gt;</span> <span class="fu">head</span>(<span class="at">n =</span> <span class="dv">5</span>)</span>
 <span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="co">#&gt;        Score                                        Query</span></span>
 <span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt; 66 0.3805621 M00967_43_000000000-A3JHG_1_1106_11629_14238</span></span>
 <span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="co">#&gt; 70 0.5261480 M00967_43_000000000-A3JHG_1_1103_26580_14708</span></span>
@@ -484,110 +497,6 @@ a look at the first 5 chimeric sequences in the report:</p>
 <span id="cb4-31"><a href="#cb4-31" tabindex="-1"></a><span class="co">#&gt; 80 92.46032 98.01587 14  0  0  5  0  0 1.984127               Y</span></span>
 <span id="cb4-32"><a href="#cb4-32" tabindex="-1"></a><span class="co">#&gt; 89 93.25397 98.80952 14  0  0  3  0  0 1.190476               Y</span></span>
 <span id="cb4-33"><a href="#cb4-33" tabindex="-1"></a><span class="co">#&gt; 91 91.66667 98.01587 16  0  0  5  0  0 1.984127               Y</span></span></code></pre></div>
-</div>
-<div id="chimeras" class="section level3">
-<h3>Chimeras</h3>
-<p>Results also contains a list of the names of the chimeric sequences.
-Let’s get the names of the first 10 chimeras.</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>strollur_results<span class="sc">$</span>chimeras <span class="sc">|&gt;</span> <span class="fu">head</span>(<span class="at">n =</span> <span class="dv">10</span>)</span>
-<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="co">#&gt;  [1] &quot;M00967_43_000000000-A3JHG_1_1106_11629_14238&quot;</span></span>
-<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="co">#&gt;  [2] &quot;M00967_43_000000000-A3JHG_1_1103_26580_14708&quot;</span></span>
-<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="co">#&gt;  [3] &quot;M00967_43_000000000-A3JHG_1_2101_21700_24164&quot;</span></span>
-<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co">#&gt;  [4] &quot;M00967_43_000000000-A3JHG_1_1112_23980_19089&quot;</span></span>
-<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">#&gt;  [5] &quot;M00967_43_000000000-A3JHG_1_2110_20944_24019&quot;</span></span>
-<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co">#&gt;  [6] &quot;M00967_43_000000000-A3JHG_1_2107_23359_13368&quot;</span></span>
-<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="co">#&gt;  [7] &quot;M00967_43_000000000-A3JHG_1_1101_15516_19920&quot;</span></span>
-<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="co">#&gt;  [8] &quot;M00967_43_000000000-A3JHG_1_1103_19656_27166&quot;</span></span>
-<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a><span class="co">#&gt;  [9] &quot;M00967_43_000000000-A3JHG_1_1112_15051_19857&quot;</span></span>
-<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a><span class="co">#&gt; [10] &quot;M00967_43_000000000-A3JHG_1_2108_16511_16075&quot;</span></span></code></pre></div>
-</div>
-<div id="set_abundance_values" class="section level3">
-<h3>Set_abundance_values</h3>
-<p>Results will only contain the set_abundance_values list when
-dereplicate = TRUE and you are NOT removing the chimeras automatically.
-set_abundance_values has three items: ‘sequence_names’, ‘abundances’ and
-‘samples’. For each sequence in your dataset there will be an entry in
-sequence_names and abundances. The abundance values are parsed by
-sample, and the order is given in set_abundance_values$samples. Let’s
-look at the first two sequences abundances after detecting the
-chimeras:</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">names</span>(data_frame_results<span class="sc">$</span>set_abundance_values)</span>
-<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="co">#&gt; [1] &quot;sequence_name&quot; &quot;abundance&quot;     &quot;samples&quot;</span></span>
-<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a></span>
-<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>data_frame_results<span class="sc">$</span>set_abundance_values<span class="sc">$</span>samples</span>
-<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co">#&gt;  [1] &quot;F3D0&quot;   &quot;F3D1&quot;   &quot;F3D141&quot; &quot;F3D142&quot; &quot;F3D143&quot; &quot;F3D144&quot; &quot;F3D145&quot; &quot;F3D146&quot;</span></span>
-<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co">#&gt;  [9] &quot;F3D147&quot; &quot;F3D148&quot; &quot;F3D149&quot; &quot;F3D150&quot; &quot;F3D2&quot;   &quot;F3D3&quot;   &quot;F3D5&quot;   &quot;F3D6&quot;  </span></span>
-<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="co">#&gt; [17] &quot;F3D7&quot;   &quot;F3D8&quot;   &quot;F3D9&quot;   &quot;Mock&quot;</span></span>
-<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a></span>
-<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a>sequences_names <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a>  <span class="st">&quot;M00967_43_000000000-A3JHG_1_1103_5171_14027&quot;</span>,</span>
-<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a>  <span class="st">&quot;M00967_43_000000000-A3JHG_1_1101_10133_8460&quot;</span></span>
-<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a>)</span>
-<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a></span>
-<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a>df[df<span class="sc">$</span>sequence_name <span class="sc">%in%</span> sequences_names, <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">4</span>)]</span>
-<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a><span class="co">#&gt;                                    sequence_name sample abundance</span></span>
-<span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a><span class="co">#&gt; 1    M00967_43_000000000-A3JHG_1_1101_10133_8460   F3D2       222</span></span>
-<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a><span class="co">#&gt; 2    M00967_43_000000000-A3JHG_1_1101_10133_8460 F3D146         1</span></span>
-<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a><span class="co">#&gt; 3    M00967_43_000000000-A3JHG_1_1101_10133_8460 F3D149         1</span></span>
-<span id="cb6-19"><a href="#cb6-19" tabindex="-1"></a><span class="co">#&gt; 4    M00967_43_000000000-A3JHG_1_1101_10133_8460 F3D150         1</span></span>
-<span id="cb6-20"><a href="#cb6-20" tabindex="-1"></a><span class="co">#&gt; 5    M00967_43_000000000-A3JHG_1_1101_10133_8460   F3D1       127</span></span>
-<span id="cb6-21"><a href="#cb6-21" tabindex="-1"></a><span class="co">#&gt; 6    M00967_43_000000000-A3JHG_1_1101_10133_8460   F3D7        17</span></span>
-<span id="cb6-22"><a href="#cb6-22" tabindex="-1"></a><span class="co">#&gt; 7    M00967_43_000000000-A3JHG_1_1101_10133_8460   F3D0        32</span></span>
-<span id="cb6-23"><a href="#cb6-23" tabindex="-1"></a><span class="co">#&gt; 8    M00967_43_000000000-A3JHG_1_1101_10133_8460   F3D5        13</span></span>
-<span id="cb6-24"><a href="#cb6-24" tabindex="-1"></a><span class="co">#&gt; 9    M00967_43_000000000-A3JHG_1_1101_10133_8460   F3D8        95</span></span>
-<span id="cb6-25"><a href="#cb6-25" tabindex="-1"></a><span class="co">#&gt; 10   M00967_43_000000000-A3JHG_1_1101_10133_8460   F3D9        86</span></span>
-<span id="cb6-26"><a href="#cb6-26" tabindex="-1"></a><span class="co">#&gt; 11   M00967_43_000000000-A3JHG_1_1101_10133_8460   F3D3         5</span></span>
-<span id="cb6-27"><a href="#cb6-27" tabindex="-1"></a><span class="co">#&gt; 12   M00967_43_000000000-A3JHG_1_1101_10133_8460   F3D6        20</span></span>
-<span id="cb6-28"><a href="#cb6-28" tabindex="-1"></a><span class="co">#&gt; 1092 M00967_43_000000000-A3JHG_1_1103_5171_14027   F3D0         5</span></span>
-<span id="cb6-29"><a href="#cb6-29" tabindex="-1"></a><span class="co">#&gt; 1093 M00967_43_000000000-A3JHG_1_1103_5171_14027 F3D148         1</span></span>
-<span id="cb6-30"><a href="#cb6-30" tabindex="-1"></a><span class="co">#&gt; 1094 M00967_43_000000000-A3JHG_1_1103_5171_14027   F3D2         4</span></span>
-<span id="cb6-31"><a href="#cb6-31" tabindex="-1"></a><span class="co">#&gt; 1095 M00967_43_000000000-A3JHG_1_1103_5171_14027   F3D1         6</span></span>
-<span id="cb6-32"><a href="#cb6-32" tabindex="-1"></a><span class="co">#&gt; 1096 M00967_43_000000000-A3JHG_1_1103_5171_14027 F3D142         1</span></span>
-<span id="cb6-33"><a href="#cb6-33" tabindex="-1"></a></span>
-<span id="cb6-34"><a href="#cb6-34" tabindex="-1"></a>data_frame_results<span class="sc">$</span>set_abundance_values<span class="sc">$</span>sequence_name[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>]</span>
-<span id="cb6-35"><a href="#cb6-35" tabindex="-1"></a><span class="co">#&gt; [1] &quot;M00967_43_000000000-A3JHG_1_1101_10133_8460&quot; </span></span>
-<span id="cb6-36"><a href="#cb6-36" tabindex="-1"></a><span class="co">#&gt; [2] &quot;M00967_43_000000000-A3JHG_1_1101_10134_24617&quot;</span></span>
-<span id="cb6-37"><a href="#cb6-37" tabindex="-1"></a></span>
-<span id="cb6-38"><a href="#cb6-38" tabindex="-1"></a>data_frame_results<span class="sc">$</span>set_abundance_values<span class="sc">$</span>abundance[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>]</span>
-<span id="cb6-39"><a href="#cb6-39" tabindex="-1"></a><span class="co">#&gt; [[1]]</span></span>
-<span id="cb6-40"><a href="#cb6-40" tabindex="-1"></a><span class="co">#&gt;  [1]  32 127   0   0   0   0   0   1   0   0   1   1 222   5  13  20  17  95  86</span></span>
-<span id="cb6-41"><a href="#cb6-41" tabindex="-1"></a><span class="co">#&gt; [20]   0</span></span>
-<span id="cb6-42"><a href="#cb6-42" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb6-43"><a href="#cb6-43" tabindex="-1"></a><span class="co">#&gt; [[2]]</span></span>
-<span id="cb6-44"><a href="#cb6-44" tabindex="-1"></a><span class="co">#&gt;  [1] 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</span></span></code></pre></div>
-<p>We can see that the abundances for sequence
-M00967_43_000000000-A3JHG_1_1101_10133_8460 remain the same meaning it
-was not chimeric in any sample it was present in. We can see that
-sequence M00967_43_000000000-A3JHG_1_1101_10134_24617 was found to be
-chimeric in every sample it was included in.</p>
-<p>Now let’s look at an example of a sequence that was found to be
-chimeric in some of the samples it is present in.</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>df[</span>
-<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>  df<span class="sc">$</span>sequence_name <span class="sc">%in%</span> <span class="st">&quot;M00967_43_000000000-A3JHG_1_1103_5171_14027&quot;</span>,</span>
-<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>  <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">4</span>)</span>
-<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>]</span>
-<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co">#&gt;                                    sequence_name sample abundance</span></span>
-<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">#&gt; 1092 M00967_43_000000000-A3JHG_1_1103_5171_14027   F3D0         5</span></span>
-<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt; 1093 M00967_43_000000000-A3JHG_1_1103_5171_14027 F3D148         1</span></span>
-<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co">#&gt; 1094 M00967_43_000000000-A3JHG_1_1103_5171_14027   F3D2         4</span></span>
-<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="co">#&gt; 1095 M00967_43_000000000-A3JHG_1_1103_5171_14027   F3D1         6</span></span>
-<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="co">#&gt; 1096 M00967_43_000000000-A3JHG_1_1103_5171_14027 F3D142         1</span></span>
-<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a></span>
-<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a>data_frame_results<span class="sc">$</span>set_abundance_values<span class="sc">$</span>samples</span>
-<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a><span class="co">#&gt;  [1] &quot;F3D0&quot;   &quot;F3D1&quot;   &quot;F3D141&quot; &quot;F3D142&quot; &quot;F3D143&quot; &quot;F3D144&quot; &quot;F3D145&quot; &quot;F3D146&quot;</span></span>
-<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a><span class="co">#&gt;  [9] &quot;F3D147&quot; &quot;F3D148&quot; &quot;F3D149&quot; &quot;F3D150&quot; &quot;F3D2&quot;   &quot;F3D3&quot;   &quot;F3D5&quot;   &quot;F3D6&quot;  </span></span>
-<span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a><span class="co">#&gt; [17] &quot;F3D7&quot;   &quot;F3D8&quot;   &quot;F3D9&quot;   &quot;Mock&quot;</span></span>
-<span id="cb7-16"><a href="#cb7-16" tabindex="-1"></a></span>
-<span id="cb7-17"><a href="#cb7-17" tabindex="-1"></a>data_frame_results<span class="sc">$</span>set_abundance_values<span class="sc">$</span>abundance[</span>
-<span id="cb7-18"><a href="#cb7-18" tabindex="-1"></a>  data_frame_results<span class="sc">$</span>set_abundance_values<span class="sc">$</span>sequence_name <span class="sc">%in%</span></span>
-<span id="cb7-19"><a href="#cb7-19" tabindex="-1"></a>    <span class="st">&quot;M00967_43_000000000-A3JHG_1_1103_5171_14027&quot;</span></span>
-<span id="cb7-20"><a href="#cb7-20" tabindex="-1"></a>]</span>
-<span id="cb7-21"><a href="#cb7-21" tabindex="-1"></a><span class="co">#&gt; [[1]]</span></span>
-<span id="cb7-22"><a href="#cb7-22" tabindex="-1"></a><span class="co">#&gt;  [1] 5 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</span></span></code></pre></div>
-<p>We can see that samples F3D0 and F3D142 did not find the sequence to
-be chimeric, but F3D1, F3D2, F3D148 did find it to be chimeric so the
-abundance for those samples is set to 0.</p>
-</div>
 </div>
 
 

@@ -405,88 +405,83 @@ remove the chimeras.</p>
 <span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co">#&gt;  $ sequence_name: chr  &quot;7000004128189528&quot; &quot;7000004128189537&quot; &quot;7000004128189547&quot; &quot;7000004128189554&quot; ...</span></span>
 <span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt;  $ sequence     : chr  &quot;GACGAACGCTGGCGGCGTGCTTAACACATGCAAGTCGAGCGGAAAGGCCCTTCGGGGTACTCGAGCGGCGAACGGGTGAGTAACACGTGGGCAACCTACCCCCAGCACCGG&quot;| __truncated__ &quot;GATGAACGCTGGCGGTATGCTTAACACATGCAAGTCGAACGGAATCTTCGGATTTAGTGGCGGACGGGTGAGTAACGCGTGAGAATCTAGCTCTAGGTCGGGGACAACCAC&quot;| __truncated__ &quot;ATTGAACGCTGGCGGCATGCCTTACACATGCAAGTCGAACGGTAACAGGTCTTCGGATGCTGACGAGTGGCGAACGGGTGAGTAATACATCGGAACGTGCCCGATCGTGGG&quot;| __truncated__ &quot;GATGAACGCTGGCGGCGTGCCTAATACATGCAAGTCGAACGAAGCATCTTCGGATGCTTAGTGGCGAACGGGTGAGTAACACGTAGATAACCTACCTTTAACTCGAGGATA&quot;| __truncated__ ...</span></span>
 <span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a></span>
-<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a>strollur_results <span class="ot">&lt;-</span> <span class="fu">rchime</span>(strollur, <span class="at">reference =</span> reference)</span>
-<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt; Added a chimera_report report.</span></span>
-<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="co">#&gt; → rchime removed `1037` chimeras from your dataset.</span></span>
-<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a><span class="co">#&gt; → It took `2.46205997467041` seconds to detect and remove the chimeras.</span></span>
-<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a></span>
-<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a>strollur</span>
-<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a><span class="co">#&gt; rchime reference example:</span></span>
-<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a><span class="co">#&gt;             starts ends nbases ambigs polymers numns   numseqs</span></span>
-<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a><span class="co">#&gt; Minimum:         1  249    249      0        3     0      1.00</span></span>
-<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a><span class="co">#&gt; 2.5%-tile:       1  252    252      0        4     0   3190.45</span></span>
-<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a><span class="co">#&gt; 25%-tile:        1  252    252      0        4     0  31904.50</span></span>
-<span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a><span class="co">#&gt; Median:          1  253    253      0        4     0  63809.00</span></span>
-<span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a><span class="co">#&gt; 75%-tile:        1  253    253      0        5     0  95713.50</span></span>
-<span id="cb3-21"><a href="#cb3-21" tabindex="-1"></a><span class="co">#&gt; 97.5%-tile:      1  254    254      0        6     0 124427.55</span></span>
-<span id="cb3-22"><a href="#cb3-22" tabindex="-1"></a><span class="co">#&gt; Maximum:         1  256    256      0        8     0 127618.00</span></span>
-<span id="cb3-23"><a href="#cb3-23" tabindex="-1"></a><span class="co">#&gt; Mean:            1  252    252      0        4     0  63809.14</span></span>
-<span id="cb3-24"><a href="#cb3-24" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb3-25"><a href="#cb3-25" tabindex="-1"></a><span class="co">#&gt; scrap_summary:</span></span>
-<span id="cb3-26"><a href="#cb3-26" tabindex="-1"></a><span class="co">#&gt;       type      trash_code unique total</span></span>
-<span id="cb3-27"><a href="#cb3-27" tabindex="-1"></a><span class="co">#&gt; 1 sequence chimeras_rchime    787  1037</span></span>
-<span id="cb3-28"><a href="#cb3-28" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb3-29"><a href="#cb3-29" tabindex="-1"></a><span class="co">#&gt; Number of unique seqs: 5297 </span></span>
-<span id="cb3-30"><a href="#cb3-30" tabindex="-1"></a><span class="co">#&gt; Total number of seqs: 127618 </span></span>
-<span id="cb3-31"><a href="#cb3-31" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb3-32"><a href="#cb3-32" tabindex="-1"></a><span class="co">#&gt; Total number of samples: 20 </span></span>
-<span id="cb3-33"><a href="#cb3-33" tabindex="-1"></a><span class="co">#&gt; Total number of custom reports: 1</span></span>
-<span id="cb3-34"><a href="#cb3-34" tabindex="-1"></a></span>
-<span id="cb3-35"><a href="#cb3-35" tabindex="-1"></a>data_frame_results <span class="ot">&lt;-</span> <span class="fu">rchime</span>(data_df, <span class="at">reference =</span> reference)</span>
-<span id="cb3-36"><a href="#cb3-36" tabindex="-1"></a><span class="co">#&gt; → rchime detected `1037` chimeras in your dataset.</span></span>
-<span id="cb3-37"><a href="#cb3-37" tabindex="-1"></a><span class="co">#&gt; → It took `2.4663610458374` seconds to detect the chimeras.</span></span></code></pre></div>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="fu">rchime</span>(strollur, <span class="at">reference =</span> reference)</span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt; → rchime removed `1037` chimeras from your dataset.</span></span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="co">#&gt; → It took `2.45429587364197` seconds to detect and remove the chimeras.</span></span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a>strollur</span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a><span class="co">#&gt; rchime reference example:</span></span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a><span class="co">#&gt;             starts ends nbases ambigs polymers numns   numseqs</span></span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a><span class="co">#&gt; Minimum:         1  249    249      0        3     0      1.00</span></span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a><span class="co">#&gt; 2.5%-tile:       1  252    252      0        4     0   3190.45</span></span>
+<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a><span class="co">#&gt; 25%-tile:        1  252    252      0        4     0  31904.50</span></span>
+<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a><span class="co">#&gt; Median:          1  253    253      0        4     0  63809.00</span></span>
+<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a><span class="co">#&gt; 75%-tile:        1  253    253      0        5     0  95713.50</span></span>
+<span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a><span class="co">#&gt; 97.5%-tile:      1  254    254      0        6     0 124427.55</span></span>
+<span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a><span class="co">#&gt; Maximum:         1  256    256      0        8     0 127618.00</span></span>
+<span id="cb3-21"><a href="#cb3-21" tabindex="-1"></a><span class="co">#&gt; Mean:            1  252    252      0        4     0  63809.14</span></span>
+<span id="cb3-22"><a href="#cb3-22" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-23"><a href="#cb3-23" tabindex="-1"></a><span class="co">#&gt; scrap_summary:</span></span>
+<span id="cb3-24"><a href="#cb3-24" tabindex="-1"></a><span class="co">#&gt;       type      trash_code unique total</span></span>
+<span id="cb3-25"><a href="#cb3-25" tabindex="-1"></a><span class="co">#&gt; 1 sequence rchime_chimeras    787  1037</span></span>
+<span id="cb3-26"><a href="#cb3-26" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-27"><a href="#cb3-27" tabindex="-1"></a><span class="co">#&gt; Number of unique seqs: 5297 </span></span>
+<span id="cb3-28"><a href="#cb3-28" tabindex="-1"></a><span class="co">#&gt; Total number of seqs: 127618 </span></span>
+<span id="cb3-29"><a href="#cb3-29" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-30"><a href="#cb3-30" tabindex="-1"></a><span class="co">#&gt; Total number of samples: 20 </span></span>
+<span id="cb3-31"><a href="#cb3-31" tabindex="-1"></a><span class="co">#&gt; Total number of custom reports: 1</span></span>
+<span id="cb3-32"><a href="#cb3-32" tabindex="-1"></a></span>
+<span id="cb3-33"><a href="#cb3-33" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">rchime</span>(data_df, <span class="at">reference =</span> reference)</span>
+<span id="cb3-34"><a href="#cb3-34" tabindex="-1"></a><span class="co">#&gt; → rchime removed `1037` chimeras from your dataset.</span></span>
+<span id="cb3-35"><a href="#cb3-35" tabindex="-1"></a><span class="co">#&gt; → It took `2.46177792549133` seconds to detect and remove the chimeras.</span></span>
+<span id="cb3-36"><a href="#cb3-36" tabindex="-1"></a>data</span>
+<span id="cb3-37"><a href="#cb3-37" tabindex="-1"></a><span class="co">#&gt;             starts ends nbases ambigs polymers numns   numseqs</span></span>
+<span id="cb3-38"><a href="#cb3-38" tabindex="-1"></a><span class="co">#&gt; Minimum:         1  249    249      0        3     0      1.00</span></span>
+<span id="cb3-39"><a href="#cb3-39" tabindex="-1"></a><span class="co">#&gt; 2.5%-tile:       1  252    252      0        4     0   3190.45</span></span>
+<span id="cb3-40"><a href="#cb3-40" tabindex="-1"></a><span class="co">#&gt; 25%-tile:        1  252    252      0        4     0  31904.50</span></span>
+<span id="cb3-41"><a href="#cb3-41" tabindex="-1"></a><span class="co">#&gt; Median:          1  253    253      0        4     0  63809.00</span></span>
+<span id="cb3-42"><a href="#cb3-42" tabindex="-1"></a><span class="co">#&gt; 75%-tile:        1  253    253      0        5     0  95713.50</span></span>
+<span id="cb3-43"><a href="#cb3-43" tabindex="-1"></a><span class="co">#&gt; 97.5%-tile:      1  254    254      0        6     0 124427.55</span></span>
+<span id="cb3-44"><a href="#cb3-44" tabindex="-1"></a><span class="co">#&gt; Maximum:         1  256    256      0        8     0 127618.00</span></span>
+<span id="cb3-45"><a href="#cb3-45" tabindex="-1"></a><span class="co">#&gt; Mean:            1  252    252      0        4     0  63809.14</span></span>
+<span id="cb3-46"><a href="#cb3-46" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-47"><a href="#cb3-47" tabindex="-1"></a><span class="co">#&gt; scrap_summary:</span></span>
+<span id="cb3-48"><a href="#cb3-48" tabindex="-1"></a><span class="co">#&gt;       type      trash_code unique total</span></span>
+<span id="cb3-49"><a href="#cb3-49" tabindex="-1"></a><span class="co">#&gt; 1 sequence rchime_chimeras    787  1037</span></span>
+<span id="cb3-50"><a href="#cb3-50" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-51"><a href="#cb3-51" tabindex="-1"></a><span class="co">#&gt; Number of unique seqs: 5297 </span></span>
+<span id="cb3-52"><a href="#cb3-52" tabindex="-1"></a><span class="co">#&gt; Total number of seqs: 127618 </span></span>
+<span id="cb3-53"><a href="#cb3-53" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-54"><a href="#cb3-54" tabindex="-1"></a><span class="co">#&gt; Total number of custom reports: 1</span></span></code></pre></div>
 </div>
 <div id="results" class="section level2">
 <h2>Results</h2>
-<p>The <code>rchime()</code> function returns a list containing the
-results of the function. When you are running the command with a
-strollur object, the chimera_report is added, and chimeras are removed
-for you automatically. Let’s take a closer look at the results
-returned.</p>
-<div id="chimera-report" class="section level3">
-<h3>Chimera Report</h3>
-<p>The <a href="https://mothur.org/rchime/articles/chimera_report.html">chimera_report</a>
+<p>The <code>rchime()</code> function returns a <a href="https://mothur.org/strollur/reference/strollur.html">strollur
+object</a>. Let’s take a closer look at the <code>chimera_report</code>
+generated by <code>rchime()</code>. The <a href="https://mothur.org/rchime/articles/chimera_report.html">chimera_report</a>
 is a data.frame with a row for each sequence in your dataset. Let’s take
 a look at the first 5 chimeric sequences in the report:</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>strollur_results<span class="sc">$</span>chimera_report[</span>
-<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>  strollur_results<span class="sc">$</span>chimera_report<span class="sc">$</span>Chimeric_Status <span class="sc">==</span> <span class="st">&quot;Y&quot;</span>,</span>
-<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>] <span class="sc">|&gt;</span> <span class="fu">head</span>(<span class="at">n =</span> <span class="dv">5</span>)</span>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>chimera_report <span class="ot">&lt;-</span> strollur<span class="sc">::</span><span class="fu">report</span>(data, <span class="at">type =</span> <span class="st">&quot;chimera_report&quot;</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>chimera_report[chimera_report<span class="sc">$</span>Chimeric_Status <span class="sc">==</span> <span class="st">&quot;Y&quot;</span>, ] <span class="sc">|&gt;</span> <span class="fu">head</span>(<span class="at">n =</span> <span class="dv">5</span>)</span>
 <span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="co">#&gt;        Score                                        Query          ParentA</span></span>
-<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt; 14 0.3524927  M00967_43_000000000-A3JHG_1_2107_6538_14332       S000013923</span></span>
-<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="co">#&gt; 18 0.4054292 M00967_43_000000000-A3JHG_1_2108_19687_26893       S000008023</span></span>
-<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="co">#&gt; 21 0.3314002 M00967_43_000000000-A3JHG_1_2113_21308_17042       S000015682</span></span>
-<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt; 23 0.3266551  M00967_43_000000000-A3JHG_1_2110_13110_1977       S000260075</span></span>
-<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="co">#&gt; 30 0.6744335 M00967_43_000000000-A3JHG_1_1109_10514_23344 7000004128490675</span></span>
-<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="co">#&gt;             ParentB       Top_Parent       QM       QA       QB      QAB</span></span>
-<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="co">#&gt; 14       S000022285       S000022285 89.03509 80.70175 82.01754 77.63158</span></span>
-<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a><span class="co">#&gt; 18 7000004128504291       S000008023 94.82072 93.22709 77.29084 77.68924</span></span>
-<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a><span class="co">#&gt; 21       S000017014       S000015682 97.98387 96.37097 85.88710 84.67742</span></span>
-<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a><span class="co">#&gt; 23 7000004128191216       S000260075 95.93496 94.30894 79.26829 76.42276</span></span>
-<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a><span class="co">#&gt; 30 7000004131498332 7000004128490675 94.42231 88.84462 77.68924 74.10359</span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt; 6  0.6724684  M00967_43_000000000-A3JHG_1_1101_10574_3283 7000004130085859</span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="co">#&gt; 9  0.4391696 M00967_43_000000000-A3JHG_1_1101_10956_16121       S000008023</span></span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="co">#&gt; 12 0.5777207 M00967_43_000000000-A3JHG_1_1101_11038_24430       S000008023</span></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt; 20 1.0522959 M00967_43_000000000-A3JHG_1_1101_11538_27185       S000429249</span></span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="co">#&gt; 34 0.4824794 M00967_43_000000000-A3JHG_1_1101_13010_15146       S000149329</span></span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="co">#&gt;             ParentB       Top_Parent        QM       QA       QB      QAB</span></span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="co">#&gt; 6  7000004128190422 7000004130085859  93.22709 87.64940 81.67331 77.29084</span></span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a><span class="co">#&gt; 9  7000004131498097       S000008023  96.01594 93.22709 87.25100 83.66534</span></span>
+<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a><span class="co">#&gt; 12 7000004131498332       S000008023  96.41434 94.82072 80.87649 81.27490</span></span>
+<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a><span class="co">#&gt; 20 7000004131252252 7000004131252252 100.00000 82.47012 98.80478 81.27490</span></span>
+<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a><span class="co">#&gt; 34 7000004131498097       S000149329  91.23506 86.05578 78.08765 75.69721</span></span>
 <span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a><span class="co">#&gt;          QT LY LN LA RY RN RA      Div Chimeric_Status</span></span>
-<span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a><span class="co">#&gt; 14 82.01754 22  6 14 19  0  5 7.017544               Y</span></span>
-<span id="cb4-18"><a href="#cb4-18" tabindex="-1"></a><span class="co">#&gt; 18 93.22709 46  2 10  4  0  1 1.593625               Y</span></span>
-<span id="cb4-19"><a href="#cb4-19" tabindex="-1"></a><span class="co">#&gt; 21 96.37097 32  2  0  4  0  3 1.612903               Y</span></span>
-<span id="cb4-20"><a href="#cb4-20" tabindex="-1"></a><span class="co">#&gt; 23 94.30894 45  4  6  4  0  0 1.626016               Y</span></span>
-<span id="cb4-21"><a href="#cb4-21" tabindex="-1"></a><span class="co">#&gt; 30 88.84462 45  3  3 15  1  7 5.577689               Y</span></span></code></pre></div>
-</div>
-<div id="chimeras" class="section level3">
-<h3>Chimeras</h3>
-<p>Results also contains a list of the names of the chimeric sequences.
-Let’s get the names of the first 10 chimeras.</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>strollur_results<span class="sc">$</span>chimeras <span class="sc">|&gt;</span> <span class="fu">head</span>(<span class="at">n =</span> <span class="dv">10</span>)</span>
-<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="co">#&gt;  [1] &quot;M00967_43_000000000-A3JHG_1_2107_6538_14332&quot; </span></span>
-<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="co">#&gt;  [2] &quot;M00967_43_000000000-A3JHG_1_2108_19687_26893&quot;</span></span>
-<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="co">#&gt;  [3] &quot;M00967_43_000000000-A3JHG_1_2113_21308_17042&quot;</span></span>
-<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co">#&gt;  [4] &quot;M00967_43_000000000-A3JHG_1_2110_13110_1977&quot; </span></span>
-<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">#&gt;  [5] &quot;M00967_43_000000000-A3JHG_1_1109_10514_23344&quot;</span></span>
-<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co">#&gt;  [6] &quot;M00967_43_000000000-A3JHG_1_2111_20856_13433&quot;</span></span>
-<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="co">#&gt;  [7] &quot;M00967_43_000000000-A3JHG_1_1110_15964_18711&quot;</span></span>
-<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="co">#&gt;  [8] &quot;M00967_43_000000000-A3JHG_1_2101_14761_24747&quot;</span></span>
-<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a><span class="co">#&gt;  [9] &quot;M00967_43_000000000-A3JHG_1_1114_20514_18980&quot;</span></span>
-<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a><span class="co">#&gt; [10] &quot;M00967_43_000000000-A3JHG_1_1113_26305_21260&quot;</span></span></code></pre></div>
-</div>
+<span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a><span class="co">#&gt; 6  87.64940 34  5 12 14  0  0 5.577689               Y</span></span>
+<span id="cb4-18"><a href="#cb4-18" tabindex="-1"></a><span class="co">#&gt; 9  93.22709 22  0  0 11  4  6 2.788845               Y</span></span>
+<span id="cb4-19"><a href="#cb4-19" tabindex="-1"></a><span class="co">#&gt; 12 94.82072 39  0  1  6  2  6 1.593625               Y</span></span>
+<span id="cb4-20"><a href="#cb4-20" tabindex="-1"></a><span class="co">#&gt; 20 98.80478  3  0  0 44  0  0 1.195219               Y</span></span>
+<span id="cb4-21"><a href="#cb4-21" tabindex="-1"></a><span class="co">#&gt; 34 86.05578 34  1 10 15  2  9 5.179283               Y</span></span></code></pre></div>
 </div>
 
 

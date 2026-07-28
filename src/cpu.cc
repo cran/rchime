@@ -69,77 +69,84 @@
 
 #ifdef __aarch64__
 
+
 void Vsearch_Cpu::increment_counters_from_bitmap(count_t * counters,
-                                    unsigned char * bitmap,
-                                    unsigned int totalbits)
+                                                 unsigned char * bitmap,
+                                                 unsigned int totalbits)
 {
-  const uint8x16_t c1 =
-    { 0x01, 0x01, 0x02, 0x02, 0x04, 0x04, 0x08, 0x08,
-      0x10, 0x10, 0x20, 0x20, 0x40, 0x40, 0x80, 0x80 };
+    const uint8x16_t c1 =
+        { 0x01, 0x01, 0x02, 0x02, 0x04, 0x04, 0x08, 0x08,
+          0x10, 0x10, 0x20, 0x20, 0x40, 0x40, 0x80, 0x80 };
 
-  unsigned short * p = (unsigned short *) (bitmap);
-  int16x8_t * q = (int16x8_t *) (counters);
-  const auto r = (totalbits + 15) / 16;
+    auto * p = (unsigned short *) (bitmap);
+    auto * q = (int16x8_t *) (counters);
 
-  for (auto j = 0U; j < r; j++)
+    // 16 bit interations
+    unsigned int const simd_iterations = totalbits / 16U;
+    unsigned int j = 0U;
+
+    for (; j < simd_iterations; j++)
     {
-      // load and duplicate short
-      uint16x8_t r0 = vdupq_n_u16(*p);
-      ++p;
+        uint16x8_t r0 = vdupq_n_u16(*p);
+        ++p;
 
-      // cast to bytes
-      uint8x16_t r1 = vreinterpretq_u8_u16(r0);
+        uint8x16_t r1 = vreinterpretq_u8_u16(r0);
+        uint8x16_t r2 = vtstq_u8(r1, c1);
+        uint8x16_t r3 = vtrn1q_u8(r2, r2);
+        uint8x16_t r4 = vtrn2q_u8(r2, r2);
+        int16x8_t r5 = vreinterpretq_s16_u8(r3);
+        int16x8_t r6 = vreinterpretq_s16_u8(r4);
 
-      // bit test with mask giving 0x00 or 0xff
-      uint8x16_t r2 = vtstq_u8(r1, c1);
+        *q = vqsubq_s16(*q, r5);
+        ++q;
 
-      // transpose to duplicate even bytes
-      uint8x16_t r3 = vtrn1q_u8(r2, r2);
+        *q = vqsubq_s16(*q, r6);
+        ++q;
+    }
 
-      // transpose to duplicate odd bytes
-      uint8x16_t r4 = vtrn2q_u8(r2, r2);
+    // leftover bits (0 to 15 bits)
+    unsigned int const processed_elements = j * 16U;
 
-      // cast to signed 0x0000 or 0xffff
-      int16x8_t r5 = vreinterpretq_s16_u8(r3);
-
-      // cast to signed 0x0000 or 0xffff
-      int16x8_t r6 = vreinterpretq_s16_u8(r4);
-
-      // subtract signed 0 or -1 (i.e add 0 or 1) with saturation to counter
-      *q = vqsubq_s16(*q, r5);
-      ++q;
-
-      // subtract signed 0 or 1 (i.e. add 0 or 1) with saturation to counter
-      *q = vqsubq_s16(*q, r6);
-      ++q;
+    for (auto i = processed_elements; i < totalbits; ++i)
+    {
+        if (bitmap[i >> 3U] & (1U << (i & 7U)))
+        {
+            if (counters[i] < 65535U)
+            {
+                counters[i]++;
+            }
+        }
     }
 }
 
 #elif defined __PPC__
 
 void Vsearch_Cpu::increment_counters_from_bitmap(count_t * counters,
-                                    unsigned char * bitmap,
-                                    unsigned int totalbits)
+                                                 unsigned char * bitmap,
+                                                 unsigned int totalbits)
 {
-  const __vector unsigned char c1 =
-    { 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0 };
-  const __vector unsigned char c2 =
-    { 0xfe, 0xfd, 0xfb, 0xf7, 0xef, 0xdf, 0xbf, 0x7f,
-      0xfe, 0xfd, 0xfb, 0xf7, 0xef, 0xdf, 0xbf, 0x7f };
-  const __vector unsigned char c3 =
-    { 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-      0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff };
+    const __vector unsigned char c1 =
+        { 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0 };
+    const __vector unsigned char c2 =
+        { 0xfe, 0xfd, 0xfb, 0xf7, 0xef, 0xdf, 0xbf, 0x7f,
+          0xfe, 0xfd, 0xfb, 0xf7, 0xef, 0xdf, 0xbf, 0x7f };
+    const __vector unsigned char c3 =
+        { 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+          0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff };
 
-  unsigned short * p = (unsigned short *) (bitmap);
-  __vector signed short * q = (__vector signed short *) (counters);
-  const auto r = (totalbits + 15) / 16;
+    auto * p = (unsigned short *) (bitmap);
+    auto * q = (__vector signed short *) (counters);
 
-  for (auto j = 0U; j < r; j++)
-    {
+    unsigned int const simd_iterations = totalbits / 16U;
+    unsigned int j = 0U;
+
+  for (; j < simd_iterations; j++)
+  {
       __vector unsigned char r0;
 
       std::memcpy(&r0, p, 2);
       ++p;
+
       __vector unsigned char r1 = vec_perm(r0, r0, c1);
       __vector unsigned char r2 = vec_or(r1, c2);
       __vector __bool char r3 = vec_cmpeq(r2, c3);
@@ -149,7 +156,20 @@ void Vsearch_Cpu::increment_counters_from_bitmap(count_t * counters,
       ++q;
       *q = vec_subs(*q, r5);
       ++q;
-    }
+  }
+
+  unsigned int const processed_elements = j * 16U;
+
+  for (auto i = processed_elements; i < totalbits; ++i)
+  {
+      if (bitmap[i >> 3U] & (1U << (i & 7U)))
+      {
+          if (counters[i] < 65535U)
+          {
+              counters[i]++;
+          }
+      }
+  }
 }
 
 #elif __x86_64__ || defined(SIMDE_VERSION)
@@ -208,29 +228,10 @@ void Vsearch_Cpu::increment_counters_from_bitmap_sse2(count_t * counters,
 
   auto * p = (unsigned short *) (bitmap);
   auto * q = (__m128i *) (counters);
-  //const auto r = (totalbits + 15) / 16;
 
-  // 1. Calculate how many blocks can be processed via SIMD without over-reading.
-  // We can only load a 16-byte block if there are at least 16 bytes remaining.
-  // The total size of the bitmap array in bytes is: (totalbits + 7) / 8
-  unsigned int const total_bytes = (totalbits + 7U) / 8U;
-  unsigned int simd_iterations = 0U;
-
-  if (total_bytes >= 16U) {
-      // Each SIMD loop advances 'p' by 16 bytes (since sizeof(__m128i) is 16).
-      // So we can run until the remaining space is less than 16 bytes.
-      simd_iterations = ((total_bytes - 16U) / 2U) + 1U;
-  }
-
-  // Ensure we don't accidentally overshoot totalbits chunks
-  unsigned int const max_chunks = (totalbits + 15U) / 16U;
-  if (simd_iterations > max_chunks) {
-      simd_iterations = max_chunks;
-  }
-
+  unsigned int const simd_iterations = totalbits / 16U;
   unsigned int j = 0U;
 
-  // 2. Optimized SIMD Loop for safe blocks
   for (; j < simd_iterations; j++) {
       const auto xmm0 = _mm_loadu_si128((__m128i *) p++);
 #if defined(__SSSE3__) || defined(SSSE3) || defined(SIMDE_VERSION)
@@ -248,20 +249,16 @@ void Vsearch_Cpu::increment_counters_from_bitmap_sse2(count_t * counters,
       ++q;
       *q = _mm_subs_epi16(*q, xmm5);
       ++q;
-    }
-
-  // 3. Precise Scalar Fallback Loop for the remaining tail sequences
-  // This explicitly reads bit-by-bit, strictly respecting ASan boundaries.
+  }
   unsigned int const processed_elements = j * 16U;
-  auto * counters_scalar = (unsigned short *) q;
 
   for (auto i = processed_elements; i < totalbits; ++i)
   {
       if (bitmap[i >> 3U] & (1U << (i & 7U)))
       {
-          if (counters_scalar[i - processed_elements] < 65535U) // Check saturation limit
+          if (counters[i] < 65535U)
           {
-              counters_scalar[i - processed_elements]++;
+              counters[i]++;
           }
       }
   }

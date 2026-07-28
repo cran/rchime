@@ -25,17 +25,14 @@ str(data_df)
 reference <- silva_gold()
 str(reference)
 
-strollur_results <- rchime(strollur, reference = reference)
-
+rchime(strollur, reference = reference)
 strollur
 
-data_frame_results <- rchime(data_df, reference = reference)
+data <- rchime(data_df, reference = reference)
+data
 
 ## -----------------------------------------------------------------------------
-strollur_results$chimera_report[
-  strollur_results$chimera_report$Chimeric_Status == "Y",
-] |> head(n = 5)
+chimera_report <- strollur::report(data, type = "chimera_report")
 
-## -----------------------------------------------------------------------------
-strollur_results$chimeras |> head(n = 10)
+chimera_report[chimera_report$Chimeric_Status == "Y", ] |> head(n = 5)
 
