@@ -1,3 +1,8 @@
+# rchime 0.1.3
+
+* Updates version from 0.1.2 to 0.1.3.
+* Replaces saved [strollur objects](https://mothur.org/strollur/reference/strollur.html) with functions to create them. This resolves a backwards compatibility issue with strollur.
+
 # rchime 0.1.2
 
 * Updates version from 0.1.1 to 0.1.2.
